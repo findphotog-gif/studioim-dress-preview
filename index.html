@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>웨딩 드레스 보기 — 시안</title>
+<meta name="claude:search" content="웨딩 드레스 대여 의상 보기 시험 페이지(PC 가로 화면). 유리 온실 장면에서 모델이 우아하게 돌며 다음 드레스로 바뀌고, 배경이 지워진 드레스 사진이 장면 안에 떠서 회전목마처럼 돌아간다. 끌기·휠·화살표로 영상이 앞뒤로 움직여 그 드레스에 멈춘다. 드레스 14벌.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff;--dim:rgba(255,255,255,.72);--chh:130px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0b0908;color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.app{position:relative;height:100svh;display:flex;flex-direction:column;overflow:hidden;overflow:clip;touch-action:none;background:#000}
+.stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;overflow:clip;background:#0b0908}
+.bd{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(30px) brightness(.62) saturate(1.25);display:none}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.38)),linear-gradient(rgba(0,0,0,.42),transparent 22%)}
+/* 위쪽 머리말: 로고 · 가운데 작은 메뉴 · 오른쪽 메뉴 아이콘 */
+.top{position:absolute;z-index:6;left:0;right:0;top:0;display:flex;align-items:center;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,3.2vw,44px) 0;gap:16px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.logo{font-weight:700;font-size:clamp(14px,1.25vw,18px);letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
+.logo small{display:block;font-weight:400;font-size:.68em;color:var(--dim);letter-spacing:.6px}
+.menu{flex:1;display:flex;justify-content:center;gap:clamp(18px,3vw,44px);font-size:clamp(11px,.95vw,14px);font-weight:500}
+.menu span,.menu a{opacity:.78;color:#fff;text-decoration:none}.menu .on{opacity:1;border-bottom:1.5px solid #fff;padding-bottom:2px}.menu a:hover{opacity:1}
+.burger{width:22px;height:14px;border-top:2px solid #fff;border-bottom:2px solid #fff;position:relative;flex:none}
+.burger::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #fff}
+.tabs{display:flex;gap:8px;flex:none}
+.chip{font:500 13px "Noto Sans KR",sans-serif;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 13px;min-height:30px}
+.chip.on{background:#fff;color:#111;border-color:#fff}
+.load{position:absolute;z-index:6;right:clamp(16px,3.2vw,44px);top:calc(58px + env(safe-area-inset-top));font-size:11px;color:var(--dim);text-shadow:0 1px 4px #000}
+.load:empty{display:none}
+/* 둥둥 떠 있는 의상 사진 */
+.ring{position:relative;perspective:1500px;perspective-origin:50% 40%}
+.card{position:absolute;left:50%;height:var(--chh);width:auto;border:0;padding:0;background:none;transform-origin:50% 100%;will-change:transform,opacity}
+.portrait .card img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.card img{display:block;height:100%;width:auto;pointer-events:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.42))}
+/* 아래쪽: ( ← )  이름  ( → ) */
+.bot{position:relative;z-index:6}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.6vw,26px);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.arw{width:clamp(36px,2.9vw,46px);height:clamp(36px,2.9vw,46px);flex:none;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.14);color:#fff;font:400 clamp(16px,1.4vw,22px)/1 sans-serif;display:grid;place-items:center;backdrop-filter:blur(2px)}
+.arw:disabled{opacity:.3}
+.nm{flex:0 1 clamp(220px,24vw,380px);text-align:center;font-weight:700;font-size:clamp(17px,1.55vw,24px);letter-spacing:-.3px;word-break:keep-all;line-height:1.3}
+.nm small{display:block;font-weight:400;font-size:.55em;color:var(--dim);letter-spacing:.8px;margin-top:2px}
+/* PC(가로 화면): 장면이 화면 전체, 의상 사진은 장면 안에 떠 있고 이름 막대는 아래 가운데 */
+@media (min-aspect-ratio:1/1){
+  .ring{position:absolute;inset:0}
+  .card{top:54%;margin-top:calc(var(--chh) / -2)}
+  .bot{position:absolute;left:0;right:0;bottom:0;padding:70px 0 clamp(18px,3.2vh,34px);background:linear-gradient(transparent,rgba(0,0,0,.5))}
+  .bd{display:none}
+  .portrait video{left:50%;width:auto;aspect-ratio:9/16;transform:translateX(-50%);box-shadow:0 0 70px rgba(0,0,0,.55)}
+}
+/* 폰(세로 화면): 영상은 위, 사진 띠와 이름은 아래 */
+@media (max-aspect-ratio:1/1){
+  .stage{flex:none;width:100%;aspect-ratio:3/4}
+  .app{justify-content:flex-start}
+  .tail{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(#0c0a09,#171210);padding:6px 0 calc(12px + env(safe-area-inset-bottom))}
+  .ring{height:calc(var(--chh) + 34px)}
+  .card{bottom:10px}
+  .bot{padding-top:2px}
+  .menu{display:none}.top{justify-content:space-between}.logo{flex:1}
+  .shade{background:linear-gradient(rgba(0,0,0,.45),transparent 20%)}
+  .app.portrait .tail{flex:none;min-height:230px}
+}
+</style>
+</head>
+<body>
+<div class="app " id="app">
+  <div class="stage" id="stage">
+    <canvas class="bd" id="bd" width="64" height="36"></canvas>
+    <video id="v" src="video.mp4" poster="poster.jpg" muted autoplay playsinline loop preload="auto"></video>
+    <div class="shade"></div>
+    <div class="top">
+      <div class="logo">아이엠재민스튜디오<small>웨딩 드레스 대여</small></div>
+      <div class="menu"><span class="on">드레스</span><span>한복</span><span>블랙</span><span>상담 예약</span></div>
+      
+      <div class="burger" aria-hidden="true"></div>
+    </div>
+    <div class="load" id="ld"></div>
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="tail" id="tail">
+    <div class="bot">
+      <div class="nav">
+        <button class="arw" id="pv" aria-label="이전 의상">←</button>
+        <div class="nm" id="nm"></div>
+        <button class="arw" id="nx" aria-label="다음 의상">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const CFG={"items": [{"n": "비즈 레이스 소매 A라인 드레스", "sub": "웨딩 드레스"}, {"n": "오프숄더 크레이프 드레스", "sub": "웨딩 드레스"}, {"n": "원숄더 러플 슬릿 드레스", "sub": "웨딩 드레스"}, {"n": "레이스 머메이드 드레스", "sub": "웨딩 드레스"}, {"n": "레이스 소매 볼가운 드레스", "sub": "웨딩 드레스"}, {"n": "비즈 레이스 튤 프린세스 드레스", "sub": "웨딩 드레스"}, {"n": "오프숄더 튤 볼가운 드레스", "sub": "웨딩 드레스"}, {"n": "새틴 오프숄더 튤 드레스", "sub": "웨딩 드레스"}, {"n": "반짝이 시퀸 볼가운 드레스", "sub": "웨딩 드레스"}, {"n": "반소매 레이스 머메이드 드레스", "sub": "웨딩 드레스"}, {"n": "샴페인 튤 드레스", "sub": "웨딩 드레스"}, {"n": "레이스 A라인 롱트레인 드레스", "sub": "웨딩 드레스"}, {"n": "핑크 리본 드레스", "sub": "웨딩 드레스"}, {"n": "블러시 핑크 층층 튤 드레스", "sub": "웨딩 드레스"}], "T": [0.12, 5.245, 10.37, 15.495, 20.62, 25.745, 30.87, 35.995, 41.12, 46.245, 51.37, 56.495, 61.62, 66.366667], "B": [3.5, 8.625, 13.75, 18.875, 24.0, 29.125, 34.25, 39.375, 44.5, 49.625, 54.75, 59.875, 65.0], "blend": 0.8, "portrait": false};
+const items=CFG.items,N=items.length,T=CFG.T,B=CFG.B;
+const $=id=>document.getElementById(id);
+const v=$('v'),ring=$('ring'),stage=$('stage'),tail=$('tail'),nm=$('nm'),ld=$('ld'),app=$('app'),bd=$('bd'),bx=bd.getContext('2d');
+ring.innerHTML=items.map((x,i)=>`<button class="card" data-i="${i}" aria-label="${x.n}"><img src="g${i+1}.png" alt=""></button>`).join('');
+const cards=[...ring.children];
+const mq=matchMedia('(min-aspect-ratio:1/1)');
+let wide=true,PX=120,SW=1200,SH=700;
+function layout(){
+  wide=mq.matches;SW=stage.clientWidth;SH=stage.clientHeight;
+  if(wide){stage.appendChild(ring);PX=SW*.115;document.documentElement.style.setProperty('--chh',Math.round(Math.min(SH*.42,SW*.3))+'px')}
+  else{tail.insertBefore(ring,tail.firstChild);PX=Math.min(86,SW*.22);document.documentElement.style.setProperty('--chh','132px')}
+}
+layout();addEventListener('resize',layout);
+
+// 위치(p) ↔ 영상 시간. 정수 p는 멈춤 시간, p+0.5는 옷이 바뀌는 순간
+const knots=[];for(let i=0;i<N;i++){knots.push([i,T[i]]);if(i<N-1)knots.push([i+.5,B[i]])}
+const lerpK=(x,a,b)=>{for(let k=1;k<knots.length;k++){const p=knots[k-1],q=knots[k];if(x<=q[a]||k===knots.length-1){const f=(x-p[a])/(q[a]-p[a]||1);return p[b]+Math.max(0,Math.min(1,f))*(q[b]-p[b])}}};
+const tOf=p=>lerpK(Math.max(0,Math.min(N-1,p)),0,1);
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const pPlay=t=>B.reduce((s,b)=>s+sm((t-b)/CFG.blend+0.5),0);
+
+let mode='play',p=0,shown=0,cur=-1,hold=0,anim=null,drag=null,wto=0;
+function draw(){
+  cards.forEach((c,i)=>{
+    const d=i-shown,a=Math.abs(d),sg=Math.sign(d);
+    let x,s,o,r=0,y=0;
+    if(wide){
+      x=sg*(a<1?a*SW*.245:SW*.245+(a-1)*PX);
+      s=a<1?1.08-a*.0:Math.max(.5,1.08-(a-1)*.2);
+      o=sm((a-.3)/.6)*(1-Math.max(0,a-2.3)*.45);
+      r=-sg*Math.min(a,1.3)*26;y=Math.min(a,3)*10;
+    }else{
+      x=sg*(Math.min(a,1)*PX+Math.max(0,a-1)*PX*.78);
+      s=1.22-Math.min(a,2)*.2;o=Math.max(0,1-Math.max(0,a-.4)*.3);r=-sg*Math.min(a,1)*14;
+    }
+    c.style.transform=`translateX(calc(-50% + ${x}px)) translateY(${y}px) rotateY(${r}deg) scale(${s})`;
+    c.style.opacity=Math.max(0,o);c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=o<.15?'none':'auto';c.style.visibility=o<.02?'hidden':'visible';
+  });
+  const i=Math.round(shown);
+  if(i!==cur){
+    cur=i;const it=items[i];nm.innerHTML=`${it.n}<small>${it.sub||''}${it.sub?' · ':''}${i+1} / ${N}</small>`;
+    $('pv').disabled=i===0;$('nx').disabled=i===N-1;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.g===it.g));
+  }
+}
+const seek=t=>{if(!v.seeking||Math.abs(v.currentTime-t)>.6)v.currentTime=t};
+function loop(now){
+  if(mode==='play'){const tp=pPlay(v.currentTime);shown+=(tp-shown)*(Math.abs(tp-shown)>1.5?.12:.5);p=shown}
+  else if(mode==='drag'){shown=p;seek(tOf(p))}
+  else if(mode==='snap'){
+    const k=Math.min(1,(now-anim.t0)/anim.dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+    p=shown=anim.from+(anim.to-anim.from)*e;seek(tOf(p));
+    if(k>=1){mode='hold';v.currentTime=tOf(anim.to);hold=setTimeout(()=>{mode='play';v.play().catch(()=>{})},1500)}
+  }
+  draw();
+  if(wide&&CFG.portrait&&v.readyState>1){const vw=v.videoWidth,vh=v.videoHeight,cw=64,ch=36,s=Math.max(cw/vw,ch/vh),dw=vw*s,dh=vh*s;bx.drawImage(v,(cw-dw)/2,(ch-dh)/2,dw,dh)}
+  requestAnimationFrame(loop);
+}
+function goTo(i){
+  i=Math.max(0,Math.min(N-1,i));clearTimeout(hold);v.pause();
+  const from=mode==='play'?shown:p;
+  anim={from,to:i,t0:performance.now(),dur:Math.min(1800,500+Math.abs(i-from)*260)};mode='snap';
+}
+// 화면을 옆으로 끌면 영상이 손가락을 따라 앞뒤로 움직인다
+app.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.top,.nav'))return;
+  drag={x:e.clientX,p0:mode==='play'?shown:p,moved:false,hist:[[e.timeStamp,e.clientX]],card:e.target.closest('.card')};
+  app.setPointerCapture(e.pointerId);
+});
+app.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x;
+  if(!drag.moved&&Math.abs(dx)>6){drag.moved=true;clearTimeout(hold);v.pause();mode='drag'}
+  if(drag.moved){p=Math.max(-.3,Math.min(N-.7,drag.p0-dx/PX));drag.hist.push([e.timeStamp,e.clientX]);if(drag.hist.length>6)drag.hist.shift()}
+});
+function end(e){
+  if(!drag)return;const d=drag;drag=null;
+  if(!d.moved){if(d.card)goTo(+d.card.dataset.i);return}
+  const h=d.hist,a=h[0],b=h[h.length-1],vx=e.timeStamp-b[0]>120?0:(b[1]-a[1])/Math.max(16,b[0]-a[0]);
+  goTo(Math.round(p-Math.max(-.6,Math.min(.6,vx*180/PX))));
+}
+app.addEventListener('pointerup',end);app.addEventListener('pointercancel',end);
+app.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(mode!=='drag'){clearTimeout(hold);v.pause();p=mode==='play'?shown:p;mode='drag'}
+  p=Math.max(-.3,Math.min(N-.7,p+((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/PX)*.7));
+  clearTimeout(wto);wto=setTimeout(()=>goTo(Math.round(p)),140);
+},{passive:false});
+$('pv').onclick=()=>goTo(cur-1);$('nx').onclick=()=>goTo(cur+1);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>goTo(items.findIndex(x=>x.g===c.dataset.g)));
+stage.addEventListener('scroll',()=>{stage.scrollLeft=0;stage.scrollTop=0});app.addEventListener('scroll',()=>{app.scrollLeft=0;app.scrollTop=0});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')goTo(cur+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')goTo(cur-1)});
+
+v.play().catch(()=>{});requestAnimationFrame(loop);
+// 뒤로 감기가 매끄럽도록 영상을 통째로 받아 두었다가 바꿔 끼운다
+(async()=>{
+  try{
+    const r=await fetch('video.mp4'),tot=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(tot)ld.textContent=`넘겨 보기 준비 ${Math.round(got/tot*100)}%`}
+    const url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+    const t=v.currentTime,play=!v.paused;
+    v.src=url;
+    v.addEventListener('loadeddata',()=>{v.currentTime=t;if(play)v.play().catch(()=>{})},{once:true});
+  }catch(e){}
+  ld.textContent='';
+})();
+}
+</script>
+</body>
+</html>
