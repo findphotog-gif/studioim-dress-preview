@@ -81,7 +81,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
     <div class="shade"></div>
     <div class="top">
       <div class="logo">아이엠재민스튜디오<small>베이지 의상 대여</small></div>
-      <div class="menu"><a href="../index.html">드레스</a><a href="../black/index.html">블랙</a><span class="on">베이지</span><a href="../hanbok/index.html">한복</a><span>상담 예약</span></div>
+      <div class="menu"><a href="../index.html">드레스</a><a href="../black/index.html">블랙</a><span class="on">베이지</span><a href="../hanbok/index.html">한복</a><a href="../family/index.html">가족</a><a href="../family-beige/index.html">리마인드 베이지</a><a href="../family-hanbok/index.html">한복 가족</a><span>상담 예약</span></div>
       
       <div class="burger" aria-hidden="true"></div>
     </div>
@@ -208,5 +208,6 @@ v.play().catch(()=>{});requestAnimationFrame(loop);
 })();
 }
 </script>
+<script>/* 폰: 메뉴 줄에서 지금 페이지가 보이게 옆으로 밀어 둔다 */addEventListener("load",function(){var o=document.querySelector(".menu .on"),m=o&&o.parentNode;if(m&&m.scrollWidth>m.clientWidth){var a=o.getBoundingClientRect(),b=m.getBoundingClientRect();m.scrollLeft+=a.left-b.left-(b.width-a.width)/2}})</script>
 </body>
 </html>
