@@ -204,8 +204,9 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>goTo(items.findIndex
 stage.addEventListener('scroll',()=>{stage.scrollLeft=0;stage.scrollTop=0});app.addEventListener('scroll',()=>{app.scrollLeft=0;app.scrollTop=0});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')fwd();if(e.key==='ArrowLeft'||e.key==='ArrowUp')back()});
 // 영상을 끝까지 보면 마지막 의상에서 잠깐 멈췄다가 다음 페이지로 넘어간다(다음 페이지가 없으면 처음부터 다시)
-let eto=0;
-if(NX){v.loop=false;v.addEventListener('ended',()=>{clearTimeout(eto);eto=setTimeout(()=>{if(mode==='play'&&v.ended)location.href=NX.href},3500)})}
+let leaving=0;
+function leave(){if(leaving||!NX)return;leaving=setTimeout(()=>{if(mode==='play')location.href=NX.href;else leaving=0},2500)}
+if(NX){v.loop=false;v.addEventListener('ended',leave);setInterval(()=>{if(mode==='play'&&v.duration&&v.currentTime>=v.duration-.08)leave()},250)}
 
 v.play().catch(()=>{});requestAnimationFrame(loop);
 // 뒤로 감기가 매끄럽도록 영상을 통째로 받아 두었다가 바꿔 끼운다
