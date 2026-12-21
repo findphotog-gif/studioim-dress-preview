@@ -95,7 +95,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
     <div class="shade"></div>
     <div class="top">
       <div class="logo">아이엠재민스튜디오<small>베이지 가족 의상 대여</small></div>
-      <div class="menu"><div class="mg"><span class="on">가족 모음</span><a href="../index.html">개별 의상</a><span>상담 예약</span></div><div class="ms"><a href="../family-casual/index.html">캐주얼</a><a href="../family-formal/index.html">정장</a><a href="../family-hanbok/index.html">한복</a></div></div>
+      <div class="menu"><div class="mg"><span class="on">가족 모음</span><a href="../index.html">개별 의상</a><a class="rsv" href="https://studioim.kr/CONTACT" target="_top">상담 예약</a></div><div class="ms"><a href="../family-casual/index.html">캐주얼</a><a href="../family-formal/index.html">정장</a><a href="../family-hanbok/index.html">한복</a></div></div>
       
       <div class="burger" aria-hidden="true"></div>
     </div>
@@ -196,8 +196,11 @@ function end(e){
   const h=d.hist,a=h[0],b=h[h.length-1],vx=e.timeStamp-b[0]>120?0:(b[1]-a[1])/Math.max(16,b[0]-a[0]);
   goTo(Math.round(p-Math.max(-.6,Math.min(.6,vx*180/PX))));
 }
-app.addEventListener('pointerup',end);app.addEventListener('pointercancel',end);
+app.addEventListener('pointerup',end);app.addEventListener('pointercancel',()=>{const d=drag;drag=null;if(d&&d.moved)goTo(Math.round(p))});
+// 홈페이지 안에 넣었을 때: 위아래로 밀거나 휠을 굴리면 홈페이지가 스크롤된다(옆으로 밀기·화살표로 의상 넘김)
+const EMB=window.self!==window.top;if(EMB)app.style.touchAction='pan-y';
 app.addEventListener('wheel',e=>{
+  if(EMB&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))return;
   e.preventDefault();
   if(mode!=='drag'){clearTimeout(hold);v.pause();p=mode==='play'?shown:p;mode='drag'}
   p=Math.max(-.3,Math.min(N-.7,p+((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/PX)*.7));

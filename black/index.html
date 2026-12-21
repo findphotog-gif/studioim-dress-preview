@@ -78,6 +78,12 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
   .menu span:not(.on){display:none}
   .shade{background:linear-gradient(rgba(0,0,0,.45),transparent 20%)}
   .app.portrait .tail{flex:none;min-height:230px}
+  /* 가족 모음(폰): 아래칸을 밝은 크림색으로, 글자·화살표는 짙게, 위 그늘은 옅게 */
+  .fam .tail{background:linear-gradient(#f4efe8,#e9e1d6)}
+  .fam .nm{color:#2b231d;text-shadow:none}.fam .nm small{color:#7d6f62}
+  .fam .nav{text-shadow:none}.fam .arw{border-color:#2b231d;color:#2b231d;background:rgba(255,255,255,.4)}
+  .fam .card img{filter:drop-shadow(0 10px 12px rgba(60,40,20,.22))}
+  .fam .shade{background:linear-gradient(rgba(0,0,0,.32),transparent 17%)}
 }
 </style>
 </head>
@@ -89,7 +95,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
     <div class="shade"></div>
     <div class="top">
       <div class="logo">아이엠재민스튜디오<small>블랙 의상 대여</small></div>
-      <div class="menu"><div class="mg"><a href="../family-casual/index.html">가족 모음</a><span class="on">개별 의상</span><span>상담 예약</span></div><div class="ms"><a href="../index.html">정장</a><a href="../beige/index.html">베이지</a><span class="on">블랙</span><a href="../hanbok/index.html">한복</a></div><a id="pgn" hidden href="../hanbok/index.html">한복</a><a id="pgp" hidden href="../beige/index.html">베이지</a></div>
+      <div class="menu"><div class="mg"><a href="../family-casual/index.html">가족 모음</a><span class="on">개별 의상</span><a class="rsv" href="https://studioim.kr/CONTACT" target="_top">상담 예약</a></div><div class="ms"><a href="../index.html">정장</a><a href="../beige/index.html">베이지</a><span class="on">블랙</span><a href="../hanbok/index.html">한복</a></div><a id="pgn" hidden href="../hanbok/index.html">한복</a><a id="pgp" hidden href="../beige/index.html">베이지</a></div>
       
       <div class="burger" aria-hidden="true"></div>
     </div>
@@ -120,7 +126,7 @@ let wide=true,PX=120,SW=1200,SH=700;
 function layout(){
   wide=mq.matches;SW=stage.clientWidth;SH=stage.clientHeight;
   if(wide){stage.appendChild(ring);PX=SW*(CFG.px||.115);document.documentElement.style.setProperty('--chh',Math.round(Math.min(SH*(CFG.ch||.42),SW*(CFG.cw||.3)))+'px')}
-  else{tail.insertBefore(ring,tail.firstChild);PX=Math.min(86,SW*.22);document.documentElement.style.setProperty('--chh','132px')}
+  else{tail.insertBefore(ring,tail.firstChild);PX=CFG.fam?SW*.6:Math.min(86,SW*.22);document.documentElement.style.setProperty('--chh',CFG.fam?'150px':'132px')}
 }
 layout();addEventListener('resize',layout);
 
@@ -190,8 +196,11 @@ function end(e){
   const h=d.hist,a=h[0],b=h[h.length-1],vx=e.timeStamp-b[0]>120?0:(b[1]-a[1])/Math.max(16,b[0]-a[0]);
   goTo(Math.round(p-Math.max(-.6,Math.min(.6,vx*180/PX))));
 }
-app.addEventListener('pointerup',end);app.addEventListener('pointercancel',end);
+app.addEventListener('pointerup',end);app.addEventListener('pointercancel',()=>{const d=drag;drag=null;if(d&&d.moved)goTo(Math.round(p))});
+// 홈페이지 안에 넣었을 때: 위아래로 밀거나 휠을 굴리면 홈페이지가 스크롤된다(옆으로 밀기·화살표로 의상 넘김)
+const EMB=window.self!==window.top;if(EMB)app.style.touchAction='pan-y';
 app.addEventListener('wheel',e=>{
+  if(EMB&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))return;
   e.preventDefault();
   if(mode!=='drag'){clearTimeout(hold);v.pause();p=mode==='play'?shown:p;mode='drag'}
   p=Math.max(-.3,Math.min(N-.7,p+((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/PX)*.7));
