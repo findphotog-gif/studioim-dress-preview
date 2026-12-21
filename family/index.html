@@ -111,6 +111,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
 const CFG={"items": [{"n": "청바지 · 흰 셔츠", "g": "k4", "sub": "4인 가족 세트"}, {"n": "청바지 · 옥스퍼드 셔츠", "g": "k4", "sub": "4인 가족 세트"}, {"n": "청바지 · 파스텔 니트", "g": "k6", "sub": "6인 가족 세트"}, {"n": "웨딩 · 튤 드레스 · 턱시도", "g": "k6", "sub": "6인 가족 세트"}, {"n": "웨딩 · 레이스 드레스 · 턱시도", "g": "k6", "sub": "6인 가족 세트"}, {"n": "블랙 턱시도 · 블랙 드레스", "g": "a4", "sub": "성인 4인 세트"}, {"n": "핑크베이지 정장 · 블랙 시스루", "g": "a4", "sub": "성인 4인 세트"}, {"n": "화이트·핑크 정장 · 블랙 드레스", "g": "a4", "sub": "성인 4인 세트"}, {"n": "베이지 정장 · 화이트 원피스", "g": "a4", "sub": "성인 4인 세트"}], "T": [0.12, 5.245, 10.37, 15.495, 20.62, 25.745, 30.87, 35.995, 40.741667], "B": [3.5, 8.625, 13.75, 18.875, 24.0, 29.125, 34.25, 39.375], "blend": 0.8, "portrait": false, "ch": 0.3, "cw": 0.19, "n1": 0.36, "px": 0.05};
 const items=CFG.items,N=items.length,T=CFG.T,B=CFG.B;
 const $=id=>document.getElementById(id);
+const NX=document.getElementById('pgn'),PG=document.getElementById('pgp');
 const v=$('v'),ring=$('ring'),stage=$('stage'),tail=$('tail'),nm=$('nm'),ld=$('ld'),app=$('app'),bd=$('bd'),bx=bd.getContext('2d');
 ring.innerHTML=items.map((x,i)=>`<button class="card" data-i="${i}" aria-label="${x.n}"><img src="g${i+1}.png" alt=""></button>`).join('');
 const cards=[...ring.children];
@@ -149,8 +150,8 @@ function draw(){
   });
   const i=Math.round(shown);
   if(i!==cur){
-    cur=i;const it=items[i];nm.innerHTML=`${it.n}<small>${it.sub||''}${it.sub?' · ':''}${i+1} / ${N}</small>`;
-    $('pv').disabled=i===0;$('nx').disabled=i===N-1;
+    cur=i;const it=items[i];nm.innerHTML=`${it.n}<small>${it.sub||''}${it.sub?' · ':''}${i+1} / ${N}${i===N-1&&NX?` · 다음은 ${NX.textContent} →`:''}</small>`;
+    $('pv').disabled=i===0&&!PG;$('nx').disabled=i===N-1&&!NX;
     document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.g===it.g));
   }
 }
@@ -196,10 +197,15 @@ app.addEventListener('wheel',e=>{
   p=Math.max(-.3,Math.min(N-.7,p+((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/PX)*.7));
   clearTimeout(wto);wto=setTimeout(()=>goTo(Math.round(p)),140);
 },{passive:false});
-$('pv').onclick=()=>goTo(cur-1);$('nx').onclick=()=>goTo(cur+1);
+// 끝에서 → 를 누르면 같은 묶음의 다음 페이지로, 처음에서 ← 를 누르면 이전 페이지로
+const fwd=()=>{if(cur===N-1&&NX)location.href=NX.href;else goTo(cur+1)},back=()=>{if(cur===0&&PG)location.href=PG.href;else goTo(cur-1)};
+$('pv').onclick=back;$('nx').onclick=fwd;
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>goTo(items.findIndex(x=>x.g===c.dataset.g)));
 stage.addEventListener('scroll',()=>{stage.scrollLeft=0;stage.scrollTop=0});app.addEventListener('scroll',()=>{app.scrollLeft=0;app.scrollTop=0});
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')goTo(cur+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')goTo(cur-1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')fwd();if(e.key==='ArrowLeft'||e.key==='ArrowUp')back()});
+// 영상을 끝까지 보면 마지막 의상에서 잠깐 멈췄다가 다음 페이지로 넘어간다(다음 페이지가 없으면 처음부터 다시)
+let eto=0;
+if(NX){v.loop=false;v.addEventListener('ended',()=>{clearTimeout(eto);eto=setTimeout(()=>{if(mode==='play'&&v.ended)location.href=NX.href},3500)})}
 
 v.play().catch(()=>{});requestAnimationFrame(loop);
 // 뒤로 감기가 매끄럽도록 영상을 통째로 받아 두었다가 바꿔 끼운다

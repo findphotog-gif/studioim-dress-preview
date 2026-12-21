@@ -89,7 +89,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
     <div class="shade"></div>
     <div class="top">
       <div class="logo">아이엠재민스튜디오<small>블랙 의상 대여</small></div>
-      <div class="menu"><div class="mg"><a href="../family-casual/index.html">가족 모음</a><span class="on">개별 의상</span><span>상담 예약</span></div><div class="ms"><a href="../index.html">정장</a><a href="../beige/index.html">베이지</a><span class="on">블랙</span><a href="../hanbok/index.html">한복</a></div></div>
+      <div class="menu"><div class="mg"><a href="../family-casual/index.html">가족 모음</a><span class="on">개별 의상</span><span>상담 예약</span></div><div class="ms"><a href="../index.html">정장</a><a href="../beige/index.html">베이지</a><span class="on">블랙</span><a href="../hanbok/index.html">한복</a></div><a id="pgn" hidden href="../hanbok/index.html">한복</a><a id="pgp" hidden href="../beige/index.html">베이지</a></div>
       
       <div class="burger" aria-hidden="true"></div>
     </div>
@@ -111,6 +111,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
 const CFG={"items": [{"n": "케이프 소매 머메이드 드레스", "sub": "블랙 의상"}, {"n": "보트넥 머메이드 드레스", "sub": "블랙 의상"}, {"n": "시어 벌룬 소매 롱 드레스", "sub": "블랙 의상"}, {"n": "스트랩리스 시폰 드레스", "sub": "블랙 의상"}, {"n": "레이스 퍼프 소매 롱 드레스", "sub": "블랙 의상"}, {"n": "스파게티 스트랩 미디 드레스", "sub": "블랙 의상"}, {"n": "일루전 넥 미디 드레스", "sub": "블랙 의상"}, {"n": "브이넥 퍼프 소매 미디 드레스", "sub": "블랙 의상"}, {"n": "더블 브레스트 랩 드레스", "sub": "블랙 의상"}, {"n": "플리츠 랩", "sub": "블랙 의상"}, {"n": "티어드 맥시", "sub": "블랙 의상"}, {"n": "레이스 플러터 소매", "sub": "블랙 의상"}, {"n": "블레이저 + 플로럴 시폰", "sub": "블랙 의상"}, {"n": "블레이저 + 프린트 미디", "sub": "블랙 의상"}, {"n": "진주 단추 코트", "sub": "블랙 의상"}], "T": [0.12, 5.245, 10.37, 15.495, 20.62, 25.745, 30.87, 35.995, 41.12, 46.245, 51.37, 56.495, 61.62, 66.745, 71.491667], "B": [3.5, 8.625, 13.75, 18.875, 24.0, 29.125, 34.25, 39.375, 44.5, 49.625, 54.75, 59.875, 65.0, 70.125], "blend": 0.8, "portrait": false};
 const items=CFG.items,N=items.length,T=CFG.T,B=CFG.B;
 const $=id=>document.getElementById(id);
+const NX=document.getElementById('pgn'),PG=document.getElementById('pgp');
 const v=$('v'),ring=$('ring'),stage=$('stage'),tail=$('tail'),nm=$('nm'),ld=$('ld'),app=$('app'),bd=$('bd'),bx=bd.getContext('2d');
 ring.innerHTML=items.map((x,i)=>`<button class="card" data-i="${i}" aria-label="${x.n}"><img src="g${i+1}.png" alt=""></button>`).join('');
 const cards=[...ring.children];
@@ -149,8 +150,8 @@ function draw(){
   });
   const i=Math.round(shown);
   if(i!==cur){
-    cur=i;const it=items[i];nm.innerHTML=`${it.n}<small>${it.sub||''}${it.sub?' · ':''}${i+1} / ${N}</small>`;
-    $('pv').disabled=i===0;$('nx').disabled=i===N-1;
+    cur=i;const it=items[i];nm.innerHTML=`${it.n}<small>${it.sub||''}${it.sub?' · ':''}${i+1} / ${N}${i===N-1&&NX?` · 다음은 ${NX.textContent} →`:''}</small>`;
+    $('pv').disabled=i===0&&!PG;$('nx').disabled=i===N-1&&!NX;
     document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.g===it.g));
   }
 }
@@ -196,10 +197,15 @@ app.addEventListener('wheel',e=>{
   p=Math.max(-.3,Math.min(N-.7,p+((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/PX)*.7));
   clearTimeout(wto);wto=setTimeout(()=>goTo(Math.round(p)),140);
 },{passive:false});
-$('pv').onclick=()=>goTo(cur-1);$('nx').onclick=()=>goTo(cur+1);
+// 끝에서 → 를 누르면 같은 묶음의 다음 페이지로, 처음에서 ← 를 누르면 이전 페이지로
+const fwd=()=>{if(cur===N-1&&NX)location.href=NX.href;else goTo(cur+1)},back=()=>{if(cur===0&&PG)location.href=PG.href;else goTo(cur-1)};
+$('pv').onclick=back;$('nx').onclick=fwd;
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>goTo(items.findIndex(x=>x.g===c.dataset.g)));
 stage.addEventListener('scroll',()=>{stage.scrollLeft=0;stage.scrollTop=0});app.addEventListener('scroll',()=>{app.scrollLeft=0;app.scrollTop=0});
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')goTo(cur+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')goTo(cur-1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')fwd();if(e.key==='ArrowLeft'||e.key==='ArrowUp')back()});
+// 영상을 끝까지 보면 마지막 의상에서 잠깐 멈췄다가 다음 페이지로 넘어간다(다음 페이지가 없으면 처음부터 다시)
+let eto=0;
+if(NX){v.loop=false;v.addEventListener('ended',()=>{clearTimeout(eto);eto=setTimeout(()=>{if(mode==='play'&&v.ended)location.href=NX.href},3500)})}
 
 v.play().catch(()=>{});requestAnimationFrame(loop);
 // 뒤로 감기가 매끄럽도록 영상을 통째로 받아 두었다가 바꿔 끼운다
