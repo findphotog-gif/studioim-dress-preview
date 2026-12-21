@@ -78,6 +78,12 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-
   .menu span:not(.on){display:none}
   .shade{background:linear-gradient(rgba(0,0,0,.45),transparent 20%)}
   .app.portrait .tail{flex:none;min-height:230px}
+  /* 가족 모음(폰): 아래칸을 밝은 크림색으로, 글자·화살표는 짙게, 위 그늘은 옅게 */
+  .fam .tail{background:linear-gradient(#f4efe8,#e9e1d6)}
+  .fam .nm{color:#2b231d;text-shadow:none}.fam .nm small{color:#7d6f62}
+  .fam .nav{text-shadow:none}.fam .arw{border-color:#2b231d;color:#2b231d;background:rgba(255,255,255,.4)}
+  .fam .card img{filter:drop-shadow(0 10px 12px rgba(60,40,20,.22))}
+  .fam .shade{background:linear-gradient(rgba(0,0,0,.32),transparent 17%)}
 }
 </style>
 </head>
@@ -120,7 +126,7 @@ let wide=true,PX=120,SW=1200,SH=700;
 function layout(){
   wide=mq.matches;SW=stage.clientWidth;SH=stage.clientHeight;
   if(wide){stage.appendChild(ring);PX=SW*(CFG.px||.115);document.documentElement.style.setProperty('--chh',Math.round(Math.min(SH*(CFG.ch||.42),SW*(CFG.cw||.3)))+'px')}
-  else{tail.insertBefore(ring,tail.firstChild);PX=Math.min(86,SW*.22);document.documentElement.style.setProperty('--chh','132px')}
+  else{tail.insertBefore(ring,tail.firstChild);PX=CFG.fam?SW*.6:Math.min(86,SW*.22);document.documentElement.style.setProperty('--chh',CFG.fam?'150px':'132px')}
 }
 layout();addEventListener('resize',layout);
 
@@ -204,8 +210,9 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>goTo(items.findIndex
 stage.addEventListener('scroll',()=>{stage.scrollLeft=0;stage.scrollTop=0});app.addEventListener('scroll',()=>{app.scrollLeft=0;app.scrollTop=0});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')fwd();if(e.key==='ArrowLeft'||e.key==='ArrowUp')back()});
 // 영상을 끝까지 보면 마지막 의상에서 잠깐 멈췄다가 다음 페이지로 넘어간다(다음 페이지가 없으면 처음부터 다시)
-let eto=0;
-if(NX){v.loop=false;v.addEventListener('ended',()=>{clearTimeout(eto);eto=setTimeout(()=>{if(mode==='play'&&v.ended)location.href=NX.href},3500)})}
+let leaving=0;
+function leave(){if(leaving||!NX)return;leaving=setTimeout(()=>{if(mode==='play')location.href=NX.href;else leaving=0},2500)}
+if(NX){v.loop=false;v.addEventListener('ended',leave);setInterval(()=>{if(mode==='play'&&v.duration&&v.currentTime>=v.duration-.08)leave()},250)}
 
 v.play().catch(()=>{});requestAnimationFrame(loop);
 // 뒤로 감기가 매끄럽도록 영상을 통째로 받아 두었다가 바꿔 끼운다
